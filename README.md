@@ -21,7 +21,7 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 **Setup**
 - Azure subscription
 - Azure Virtual Machine: Windows 10, 4 vCPUs, named `osticket-vm`
-- Remote Desktop client (built into Windows; on Mac, use Microsoft Remote Desktop / Windows App)
+- Remote Desktop client 
 - Installation files: [osTicket-Installation-Files.zip](https://drive.google.com/uc?export=download&id=1b3RBkXTLNGXbibeMuAynkfzdBC1NnqaD)
 
 **Software, and what each one does**
