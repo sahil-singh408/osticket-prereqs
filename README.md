@@ -168,15 +168,17 @@ The installer page shows some extensions aren't enabled.
 
 <!-- Add screenshot: "Congratulations" success page -->
 
-### Step 13: Clean Up for Security
+<h2>Access osTicket</h2>
+
+- **Staff/Admin login:** `http://localhost/osTicket/scp/login.php`
+- **End-user portal:** `http://localhost/osTicket/`
+
+  <h2>Clean Up for Security</h2>
 1. Delete the folder `C:\inetpub\wwwroot\osTicket\setup`, so nobody can rerun the installer and overwrite the help desk.
 2. Right-click `ost-config.php` → **Properties** → **Security** → **Advanced**. Select **Everyone** → **Edit**, untick everything except **Read**, then **OK** → **Apply**. This stops the configuration being changed.
 
 <!-- Add screenshots: setup folder deleted, read-only permissions -->
 
-<h2>Access osTicket</h2>
 
-- **Staff/Admin login:** `http://localhost/osTicket/scp/login.php` (sign in with the admin account from Step 11)
-- **End-user portal:** `http://localhost/osTicket/` (where users submit tickets)
 
 
