@@ -44,134 +44,72 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 <h2>Installation Steps</h2>
 
 ### Step 1: Create the Azure Virtual Machine
-1. Sign in to the [Azure portal](https://portal.azure.com) and search for **Virtual machines** → **Create** → **Azure virtual machine**.
-2. **Basics** tab:
-   - **Resource group:** click **Create new** and name it, for example `osticket-rg`. A resource group is a folder that holds everything for this lab, so it's easy to delete later.
-   - **Virtual machine name:** `osticket-vm`
-   - **Region:** pick the one closest to you.
-   - **Image:** Windows 10 Pro (latest version).
-   - **Size:** choose a size with **4 vCPUs** (for example, Standard_D4s).
-   - **Username and password:** create your own, and store them in a password manager.
-   - **Inbound port rules:** allow **RDP (3389)**, so you can connect with Remote Desktop.
-   - **Licensing:** tick the box confirming you have an eligible Windows 10 licence.
-3. Click **Review + create**, then **Create**. Deployment takes a few minutes.
-4. Open the VM's page and copy its **Public IP address**.
-5. Open **Remote Desktop Connection** on your computer, paste the IP address, click **Connect**, and sign in with the username and password you created.
 
-<!-- Add screenshots: Basics tab, inbound port rules, VM overview with public IP, RDP login -->
+
+
 
 ### Step 2: Download the Installation Files
-1. Inside the VM, open the browser and download `osTicket-Installation-Files.zip` (link in Prerequisites).
-2. Right-click the zip → **Extract All** → extract it to the desktop. The folder should be called `osTicket-Installation-Files`.
 
-All the software used in the next steps comes from this folder.
 
-<!-- Add screenshots: downloaded zip, extracted folder -->
+
+
 
 ### Step 3: Enable IIS with CGI
-1. Click **Start**, type **Control Panel** and open it.
-2. Go to **Programs** → **Turn Windows features on or off**.
-3. Tick **Internet Information Services**, then expand it:
-   - **Web Management Tools** → tick **IIS Management Console**
-   - **World Wide Web Services** → **Application Development Features** → tick **CGI**
-4. Click **OK** and wait for Windows to finish.
-5. To check it worked, open the browser in the VM and go to `http://localhost`. You should see the blue IIS welcome page.
 
-**Why:** IIS is the web server that hosts osTicket, CGI lets it run PHP, and the Management Console is the program you use to control IIS.
 
-<!-- Add screenshots: Windows Features window with CGI ticked, IIS welcome page -->
+
+
 
 ### Step 4: Install PHP Manager and the Rewrite Module
-From the `osTicket-Installation-Files` folder, double-click each installer and accept the defaults:
-1. **PHP Manager for IIS** (`PHPManagerForIIS_V1.5.0.msi`)
-2. **Rewrite Module** (`rewrite_amd64_en-US.msi`)
 
-**Why:** PHP Manager lets you control PHP from inside IIS, and the Rewrite Module handles osTicket's web addresses.
 
-<!-- Add screenshots: both installers completing -->
+
 
 ### Step 5: Set Up PHP
-1. Open **File Explorer** → **This PC** → **Local Disk (C:)**, right-click → **New** → **Folder**, and name it `PHP`.
-2. Right-click `php-7.3.8-nts-Win32-VC15-x86.zip` → **Extract All** → set the destination to `C:\PHP`.
-3. Open `C:\PHP` and check it contains files such as `php-cgi.exe`, not another folder inside it.
-4. Install **VC_redist.x86.exe** from the installation folder.
 
-**Why:** PHP won't start without the VC Redist runtime files.
 
-<!-- Add screenshots: C:\PHP contents, VC_redist install -->
+
 
 ### Step 6: Install MySQL
-1. Run `mysql-5.5.62-win32.msi` and choose **Typical Setup**.
-2. At the end, leave **Launch the MySQL Instance Configuration Wizard** ticked and click **Finish**.
-3. In the wizard, choose **Standard Configuration** and keep the defaults until the security page.
-4. Set a **root password** and write it in your password manager. You'll need it in Steps 11 and 12.
-5. Click **Execute**. All items should show a green tick.
 
-**Why:** MySQL is the database that stores all of osTicket's tickets, users and settings.
 
-<!-- Add screenshots: setup type, configuration wizard, root password screen, green ticks -->
+
+
 
 ### Step 7: Register PHP in IIS
-1. Click **Start**, type **IIS**, right-click **Internet Information Services (IIS) Manager** and choose **Run as administrator**.
-2. Click the server name on the left, then double-click **PHP Manager** in the middle.
-3. Click **Register new PHP version** and browse to `C:\PHP\php-cgi.exe`.
-4. Restart the server: with the server name selected, click **Stop**, then **Start** on the right.
 
-<!-- Add screenshots: PHP Manager register screen, IIS restart -->
+
+
 
 ### Step 8: Install osTicket
-1. Extract `osTicket-v1.15.8.zip`.
-2. Copy the `upload` folder into `C:\inetpub\wwwroot` and rename it to `osTicket`.
-3. Restart IIS (Stop, then Start).
-4. In IIS, expand **Sites** → **Default Web Site** → click **osTicket**, then click **Browse \*:80** on the right.
-5. The osTicket installer opens in the browser.
 
-<!-- Add screenshots: wwwroot folder, osTicket installer page in browser -->
+
+
 
 ### Step 9: Enable the Missing PHP Extensions
-The installer page shows some extensions aren't enabled.
-1. In IIS, go to **Sites** → **Default Web Site** → **osTicket** → double-click **PHP Manager**.
-2. Click **Enable or disable an extension** and enable:
-   - `php_imap.dll` (lets osTicket read support emails)
-   - `php_intl.dll` (language and date formatting)
-   - `php_opcache.dll` (makes pages load faster)
-3. Refresh the osTicket page and check the extensions now show as enabled.
 
-<!-- Add screenshots: before and after the extensions are enabled -->
+
+
 
 ### Step 10: Prepare the Config File
-1. Go to `C:\inetpub\wwwroot\osTicket\include` and rename `ost-sampleconfig.php` to `ost-config.php`.
-2. Right-click `ost-config.php` → **Properties** → **Security** → **Advanced**.
-3. Click **Disable inheritance** → **Remove all inherited permissions from this object**.
-4. Click **Add** → **Select a principal** → type `Everyone` → **Check Names** → **OK**.
-5. Tick **Full control** → **OK** → **Apply**.
 
-**Why:** The installer needs to write its settings into this file. This open permission is temporary and gets locked down in Step 13.
 
-<!-- Add screenshots: renamed file, advanced security window, Everyone with full control -->
+
 
 ### Step 11: Create the Database
-1. Back in the browser, click **Continue**.
-2. Enter the **Helpdesk Name**, the **Default Email** (the address that receives customer emails), and create the admin account you'll use to log in.
-3. Install **HeidiSQL** from the installation folder and open it.
-4. Click **New**, enter the MySQL username `root` and the root password from Step 6, then click **Open**.
-5. Right-click the connection on the left → **Create new** → **Database**, name it `osTicket`, and click **OK**.
 
-<!-- Add screenshots: helpdesk settings, HeidiSQL session, new database -->
+
+
 
 ### Step 12: Finish the Installation
-1. Back in the browser, enter the database details:
-   - **MySQL Database:** `osTicket`
-   - **MySQL Username:** `root`
-   - **MySQL Password:** the root password from Step 6
-2. Click **Install Now!** You should see the "Congratulations" page.
 
-<!-- Add screenshot: "Congratulations" success page -->
+
+
 
 ### Step 13: Clean Up for Security
 
-1. Delete the folder `C:\inetpub\wwwroot\osTicket\setup`, so nobody can rerun the installer and overwrite the help desk.
-2. Right-click `ost-config.php` → **Properties** → **Security** → **Advanced**. Select **Everyone** → **Edit**, untick everything except **Read**, then **OK** → **Apply**. This stops the configuration being changed.
+1. Delete the folder `C:\inetpub\wwwroot\osTicket\setup`, 
+2. Set Permissions to “Read” only: C:\inetpub\wwwroot\osTicket\include\ost-config.php.
 
 <h2>Access osTicket</h2>
 
