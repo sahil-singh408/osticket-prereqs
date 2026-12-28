@@ -35,11 +35,12 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 - **HeidiSQL:** a simple program for looking inside MySQL and creating the database.
 - **osTicket v1.15.8:** the help desk ticketing system itself.
 
-<h2>Overview</h2>
+<h2>Lab Architecture</h2>
+
 <p align="center">
-<img src="https://github.com/user-attachments/assets/19fd31de-cd1e-47a6-8806-e1ed8ef9824f" width="400" alt="osTicket installation overview"/>
+<img src="PASTE-NEW-LINK-HERE" width="500" alt="osTicket lab architecture in Azure"/>
 </p>
-<p align="center"><i>Lab setup: the osTicket VM sits inside a subnet, virtual network and resource group in my Azure subscription.</i></p>
+<p align="center"><i>My computer connects by Remote Desktop to the osTicket VM, which sits inside a subnet, virtual network and resource group in my Azure subscription.</i></p>
 
 <h2>Installation Steps</h2>
 
