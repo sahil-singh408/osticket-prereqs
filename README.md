@@ -44,9 +44,8 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 5. Prepare the config file and database, then finish the install (Steps 10–12)
 6. Lock down files that are a security risk (Step 13)
 
-<p align="center">
-<img src="C:\Users\jiva9\OneDrive\Pictures\CCNP.png" alt="overview"/>
-</p>
+<img width="652" height="590" alt="CCNP" src="https://github.com/user-attachments/assets/19fd31de-cd1e-47a6-8806-e1ed8ef9824f" />
+
 
 <h2>Installation Steps</h2>
 
