@@ -5,9 +5,6 @@
 <h1>osTicket - Prerequisites and Installation</h1>
 This tutorial outlines the prerequisites and installation of the open-source help desk ticketing system osTicket on a Windows 10 virtual machine in Microsoft Azure.<br />
 
-> **Portfolio Note**
-> I'm working towards my first IT Support role, and these projects are how I'm getting hands-on experience before I get there. They aren't expert-level builds. They're practice labs that show what I can do, and how I document my work so someone else could easily follow it.
-
 <h2>Environments and Technologies Used</h2>
 
 - Microsoft Azure (Virtual Machines/Compute)
