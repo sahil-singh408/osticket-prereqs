@@ -179,25 +179,4 @@ The installer page shows some extensions aren't enabled.
 - **Staff/Admin login:** `http://localhost/osTicket/scp/login.php` (sign in with the admin account from Step 11)
 - **End-user portal:** `http://localhost/osTicket/` (where users submit tickets)
 
-<h2>Troubleshooting</h2>
 
-| Problem | Cause | Fix |
-|---|---|---|
-| Can't connect with Remote Desktop | RDP port not open, or the VM is stopped | Check the VM is **Running**, and that the inbound rule allows port 3389 |
-| `http://localhost` shows nothing | IIS isn't installed or running | Repeat Step 3, then Start the server in IIS |
-| "PHP Manager" isn't in IIS | IIS was open while PHP Manager installed | Close and reopen IIS as administrator |
-| Can't register `php-cgi.exe` | VC Redist missing, or PHP extracted into a subfolder | Install VC_redist.x86.exe, and check `php-cgi.exe` is directly inside `C:\PHP` |
-| Installer says extensions are missing | They're off by default | Enable them in PHP Manager (Step 9), then refresh |
-| "Configuration file is not writable" | Permissions on `ost-config.php` not set | Redo Step 10 |
-| "Unable to connect to database" | Wrong password, or the `osTicket` database wasn't created | Check the root password, and that the database exists in HeidiSQL |
-
-<h2>What I Learned</h2>
-
-- **A web app is built in layers.** osTicket needs a web server (IIS), a language (PHP) and a database (MySQL), and if one layer is missing, the whole site fails.
-- **Error messages are clues.** The installer told me exactly which PHP extensions were missing, and fixing them was a matter of reading the message and enabling them.
-- **Permissions protect systems.** The config file needed open access during setup, but leaving it like that would let anyone change the help desk, so it had to be locked to read-only.
-- **Clean-up is part of the job.** Deleting the setup folder removes a way for someone to reinstall over a working system.
-
-<h2>Security Note</h2>
-
-This is a practice lab. In a real environment, use strong unique passwords stored in a password manager such as KeePass, LastPass or NordPass, never write them in documentation, and avoid using the database `root` account for applications. Instead, create a separate database user with only the permissions osTicket needs.
