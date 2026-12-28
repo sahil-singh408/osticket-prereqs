@@ -46,7 +46,7 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/19fd31de-cd1e-47a6-8806-e1ed8ef9824f" width="80%" alt="osTicket installation overview"/>
+<img src="https://github.com/user-attachments/assets/19fd31de-cd1e-47a6-8806-e1ed8ef9824f" width="400" alt="osTicket installation overview"/>
 </p>
 
 
