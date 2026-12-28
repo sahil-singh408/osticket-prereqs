@@ -37,14 +37,6 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 
 <h2>Overview</h2>
 
-1. Build the VM and connect to it (Steps 1–2)
-2. Turn Windows into a web server (Step 3)
-3. Install PHP, its helpers and MySQL (Steps 4–7)
-4. Install osTicket and fix missing extensions (Steps 8–9)
-5. Prepare the config file and database, then finish the install (Steps 10–12)
-6. Lock down files that are a security risk (Step 13)
-
-
 <p align="center">
 <img src="https://github.com/user-attachments/assets/19fd31de-cd1e-47a6-8806-e1ed8ef9824f" width="400" alt="osTicket installation overview"/>
 </p>
