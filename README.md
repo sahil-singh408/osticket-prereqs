@@ -169,7 +169,6 @@ The installer page shows some extensions aren't enabled.
 <!-- Add screenshot: "Congratulations" success page -->
 
 <h2>Access osTicket</h2>
-
 - **Staff/Admin login:** `http://localhost/osTicket/scp/login.php`
 - **End-user portal:** `http://localhost/osTicket/`
 
